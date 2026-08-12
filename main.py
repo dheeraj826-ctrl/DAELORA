@@ -1,6 +1,5 @@
-from datetime import datetime
 from tts import speak
-from commands import show_help
+from commands import handle_command
 
 
 if __name__ == "__main__":
@@ -10,27 +9,17 @@ if __name__ == "__main__":
     ================================
     """)
 
-    show_help()
-
     while True:
-        user_input = input("DAELORA >").strip()
+        user_input = input("\nDAELORA > ").strip()
 
-        if user_input.lower() == "q":
-            speak("GoodBye")
-            break
+        response, should_quit = handle_command(user_input)
 
-        elif user_input.lower() == "help":
-            show_help()
+        if response is not None:
+            print(f"DAELORA > {response}")
+            speak(response)
 
-        elif user_input.lower() == "date":
-            current_date = datetime.now().strftime("%d %B %Y")  # %B - month name, %m - month number
-            print(f"DAELORA: Today's date is {current_date}")
-            speak(f"Today's date is {current_date}")
-
-        elif user_input.lower() == "time":
-            current_time = datetime.now().strftime("%H:%M:%S")
-            print(f"DAELORA: now it's {current_time}")
-            speak(f"now it's {current_time}")
-
-        else:
+        elif user_input:
             speak(user_input)
+
+        if should_quit:
+            break
