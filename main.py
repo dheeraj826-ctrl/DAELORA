@@ -1,15 +1,5 @@
-import subprocess
 from datetime import datetime
-
-
-def speak(text):
-    subprocess.run([
-        "espeak-ng",
-        "-v", "en-us",
-        "-s", "140",
-        "-p", "45",
-        text
-    ])
+from tts import speak
 
 
 def show_help():
