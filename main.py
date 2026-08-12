@@ -1,17 +1,6 @@
 from datetime import datetime
 from tts import speak
-
-
-def show_help():
-    print("""
-Available commands:
-date  - tells current date
-time  - tells current time
-help  - show commands
-q     - quit
-
-Type anything else and DAELORA will speak it.
-    """)
+from commands import show_help
 
 
 if __name__ == "__main__":
