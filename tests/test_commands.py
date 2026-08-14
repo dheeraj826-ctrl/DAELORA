@@ -35,6 +35,11 @@ class TestCommands(unittest.TestCase):
         self.assertIsNone(response)
         self.assertFalse(should_quit)
 
+    def test_command_is_case_insensitive(self):
+        response, should_quit = handle_command("HeLp")
+
+        self.assertIn("Available commands", response)
+        self.assertFalse(should_quit)
 
 if __name__ == "__main__":
     unittest.main()
