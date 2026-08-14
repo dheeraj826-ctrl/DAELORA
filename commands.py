@@ -3,15 +3,16 @@ from datetime import datetime
 now = datetime.now()
 
 def help_command():
-    print("""
+    return """
     Available commands:
-date  - tells current date
-time  - tells current time
-help  - show commands
-q     - quit
 
-Type anything else and DAELORA will speak it.
-    """)
+      date  - tells current date
+      time  - tells current time
+      help  - show commands
+      q     - quit
+
+    Type anything else and DAELORA will speak it.
+    """
 
 
 def date_command():
